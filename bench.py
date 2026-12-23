@@ -32,6 +32,10 @@ def seasonal_naive(y):
     return np.tile(y[-SEASON:], H // SEASON)  # dernière semaine, répétée 4 fois
 
 
+def moving_average(y):
+    return np.full(H, y[-H:].mean())          # moyenne des 28 derniers jours
+
+
 def croston(y):
     first = int(np.argmax(y > 0))             # position de la première vente
     size, interval, gap = float(y[first]), first + 1.0, 1
@@ -60,7 +64,7 @@ def tsb(y):
 
 
 MODELS = {"zero": zero, "seasonal_naive": seasonal_naive,
-          "croston": croston, "sba": sba, "tsb": tsb}
+          "moving_average": moving_average, "croston": croston, "sba": sba, "tsb": tsb}
 
 
 # --- 3. Métriques ------------------------------------------------------------

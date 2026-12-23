@@ -1,0 +1,4 @@
+regle,bonnes_alertes,alertes,fautes,precision,rappel
+nulle,719,719,764,1.0,0.941
+arret,744,842,745,0.884,0.999
+biais,597,769,773,0.776,0.772
