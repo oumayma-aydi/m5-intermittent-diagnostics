@@ -44,7 +44,7 @@ Détail par segment : `results/metrics_segment.csv`.
 ## Vérifications
 
 - **statsforecast** : sur les 3 049 articles, l'écart maximum entre mes prévisions Croston, SBA et TSB et celles de la bibliothèque est de 0,0001 (`compare_sf.py`).
-- **Databricks** : la segmentation et le benchmark, refaits à partir d'une table Delta, donnent les mêmes résultats qu'en local (`databricks_pipeline.py`).
+- **Databricks** : la segmentation, le benchmark et le diagnostic, refaits à partir d'une table Delta, donnent les mêmes résultats qu'en local (`m5_databricks.ipynb`).
 
 ## Lancer le projet
 
@@ -71,5 +71,5 @@ Les tests utilisent de petites données inventées. GitHub Actions les lance à 
 ## Avancement
 
 - **Fait en local (pandas)** : préparation, segmentation, benchmark, diagnostic, tests et CI, comparaison avec statsforecast.
-- **Fait sur Databricks** : tables Delta, segmentation en PySpark, benchmark des 6 méthodes avec `applyInPandas`.
-- **Prévu sur Databricks** : préparation des données brutes et diagnostic, puis enchaînement automatique des étapes.
+- **Fait sur Databricks** : tables Delta, segmentation en PySpark, benchmark des 6 méthodes et diagnostic avec `applyInPandas`, résultats par segment en SQL.
+- **Prévu sur Databricks** : préparation des données brutes, puis enchaînement automatique des étapes.
