@@ -21,14 +21,14 @@ Projet en cours. Il compare des méthodes simples pour prévoir les ventes de pr
 
 Segments : 72 % intermittent, 18 % lumpy, 8 % smooth, 3 % erratic (arrondis).
 
-| Méthode | MAE moyenne |
-|---|---|
-| TSB | 1,168 |
-| Moyenne mobile (28 jours) | 1,174 |
-| SBA | 1,192 |
-| Croston | 1,209 |
-| Seasonal naive | 1,363 |
-| Prévision nulle | 1,570 |
+| Méthode | MAE | MASE | Biais |
+|---|---|---|---|
+| TSB | 1,168 | 0,977 | -0,042 |
+| Moyenne mobile (28 jours) | 1,174 | 0,976 | -0,071 |
+| SBA | 1,192 | 0,987 | -0,084 |
+| Croston | 1,209 | 1,001 | -0,006 |
+| Seasonal naive | 1,363 | 1,112 | -0,087 |
+| Prévision nulle | 1,570 | 1,005 | -1,570 |
 
 - TSB et la moyenne mobile sont presque à égalité.
 - Sur le segment intermittent, la prévision nulle a la meilleure MASE (0,952), mais son biais est de -100 % : elle ne prévoit jamais aucune vente. Une seule mesure ne suffit donc pas.
@@ -40,6 +40,11 @@ Segments : 72 % intermittent, 18 % lumpy, 8 % smooth, 3 % erratic (arrondis).
 | Biais | 0,78 | 0,77 |
 
 Détail par segment : `results/metrics_segment.csv`.
+
+## Vérifications
+
+- **statsforecast** : sur les 3 049 articles, l'écart maximum entre mes prévisions Croston, SBA et TSB et celles de la bibliothèque est de 0,0001 (`compare_sf.py`).
+- **Databricks** : la segmentation et le benchmark, refaits à partir d'une table Delta, donnent les mêmes résultats qu'en local (`databricks_pipeline.py`).
 
 ## Lancer le projet
 
@@ -53,6 +58,8 @@ python diagnostic.py
 python -m pytest -q
 ```
 
+`compare_sf.py` demande aussi `statsforecast`, de préférence dans un environnement séparé.
+
 Les tests utilisent de petites données inventées. GitHub Actions les lance à chaque envoi de code.
 
 ## Limites
@@ -63,6 +70,6 @@ Les tests utilisent de petites données inventées. GitHub Actions les lance à 
 
 ## Avancement
 
-- **Fait** : préparation, segmentation, benchmark, diagnostic, tests et CI, en local avec pandas.
-- **Commencé** : Databricks (une table Delta et une agrégation PySpark vérifiée avec pandas).
-- **Prévu** : comparaison avec statsforecast, puis migration du pipeline sur Databricks.
+- **Fait en local (pandas)** : préparation, segmentation, benchmark, diagnostic, tests et CI, comparaison avec statsforecast.
+- **Fait sur Databricks** : tables Delta, segmentation en PySpark, benchmark des 6 méthodes avec `applyInPandas`.
+- **Prévu sur Databricks** : préparation des données brutes et diagnostic, puis enchaînement automatique des étapes.
